@@ -28,12 +28,11 @@ PASTA_DADOS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dados")
 def linha_do_resultado(resultado: Resultado, hoje) -> str:
     titulo = resultado.titulo
     dias = titulo.dias_de_atraso(hoje)
-    atraso = f"{dias}d" if dias > 0 else ("hoje" if dias == 0 else "a vencer")
     estagio = resultado.estagio.codigo.upper().replace("D", "D+") if resultado.estagio else "--"
     prefixo = "[OK]  " if resultado.situacao == ENVIADA else "[WARN]"
     acao = resultado.motivo if resultado.situacao == ENVIADA else f"PULADA: {resultado.motivo}"
-    return (f"{prefixo} {titulo.cliente:<26} {titulo.documento:<13} "
-            f"{formatar_reais(titulo.valor):>12}  {atraso:>8}  {estagio:<5} {acao}")
+    return (f"{prefixo} {titulo.cliente:<25} {titulo.documento:<12} "
+            f"{formatar_reais(titulo.valor):>11} {dias:>3}d {estagio:<4} {acao}")
 
 
 def executar(enviar: bool = False, imprimir=print) -> dict:

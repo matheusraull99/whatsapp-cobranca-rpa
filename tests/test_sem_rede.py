@@ -33,7 +33,7 @@ class TestModoSimuladoSemRede(unittest.TestCase):
         motivos = " | ".join(r.motivo for r in numeros["resultados_1"])
         self.assertIn("opt-out", motivos)
         self.assertIn("131047", motivos)
-        self.assertIn("janela de 24h aberta", motivos)
+        self.assertIn("janela 24h aberta", motivos)
         self.assertIn("em dia", motivos)
 
 

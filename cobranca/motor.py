@@ -66,10 +66,10 @@ class MotorCobranca:
         dias = titulo.dias_de_atraso(self._agora.date())
         estagio = estagio_para(dias)
         if estagio is None:
-            motivo = "em dia" if dias < 0 else "venceu hoje: régua começa em D+1"
+            motivo = "em dia" if dias < 0 else "venceu hoje; cobra em D+1"
             return Resultado(titulo, None, PULADA, motivo)
         if titulo.telefone in self._optout:
-            return Resultado(titulo, estagio, PULADA, "opt-out: contato descadastrado")
+            return Resultado(titulo, estagio, PULADA, "opt-out (descadastrado)")
         if not comercial:
             return Resultado(titulo, estagio, PULADA, "fora do horário comercial")
         if self._razao.ja_enviado(titulo.telefone, titulo.documento, estagio.codigo):
@@ -88,12 +88,12 @@ class MotorCobranca:
                      f"está com {dias} dia(s) de atraso. Podemos te ajudar a regularizar?")
             try:
                 self._whatsapp.enviar_texto(titulo.telefone, texto)
-                return "texto", "janela de 24h aberta: mensagem personalizada"
+                return "texto", "janela 24h aberta: texto livre"
             except JanelaExpiradaError:
                 self._whatsapp.enviar_template(titulo.telefone, estagio.template, variaveis)
-                return "template", "131047: janela expirou, reenviado como template"
+                return "template", "131047: janela expirou -> template"
         self._whatsapp.enviar_template(titulo.telefone, estagio.template, variaveis)
-        return "template", f"template aprovado '{estagio.template}'"
+        return "template", f"template '{estagio.template}'"
 
 
 def resumir(resultados: list[Resultado]) -> Resumo:
